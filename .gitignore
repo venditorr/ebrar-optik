@@ -61,3 +61,4 @@ web-v2/build
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+graphify-out/

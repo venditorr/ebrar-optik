@@ -83,12 +83,12 @@ function kaydet(durum: Decision) {
 
 /** Footer'daki "Çerez Tercihleri" düğmesi bunu çağırıp banner'ı geri getirir. */
 export function cerezTercihleriniSifirla() {
+  odaklan = getSnapshot() !== "yok";
   try {
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
     // yoksay
   }
-  odaklan = true;
   notify();
 }
 
@@ -105,8 +105,12 @@ export function CookieConsent({ gaId }: { gaId: string }) {
     if (!dialog) return;
 
     if (durum === "yok" && !dialog.open) {
+      const onceki = document.activeElement;
       dialog.show();
       if (odaklan) dialog.focus();
+      else if (onceki instanceof HTMLElement && onceki !== document.body)
+        onceki.focus();
+      else (document.activeElement as HTMLElement | null)?.blur();
       odaklan = false;
     }
     if (durum !== "yok" && dialog.open) dialog.close();

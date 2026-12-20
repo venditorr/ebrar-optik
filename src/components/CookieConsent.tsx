@@ -23,6 +23,7 @@ type StoredConsent = {
 
 let listeners: (() => void)[] = [];
 let cache: Snapshot | undefined;
+let odaklan = false;
 
 function subscribe(onChange: () => void) {
   listeners.push(onChange);
@@ -87,6 +88,7 @@ export function cerezTercihleriniSifirla() {
   } catch {
     // yoksay
   }
+  odaklan = true;
   notify();
 }
 
@@ -104,9 +106,8 @@ export function CookieConsent({ gaId }: { gaId: string }) {
 
     if (durum === "yok" && !dialog.open) {
       dialog.show();
-      // Varsayılan davranış paragraf içindeki KVKK linkini odaklıyor; ekran
-      // okuyucunun önce diyaloğun başlığını duyurması için kendisine alıyoruz.
-      dialog.focus();
+      if (odaklan) dialog.focus();
+      odaklan = false;
     }
     if (durum !== "yok" && dialog.open) dialog.close();
   }, [durum]);
@@ -155,9 +156,7 @@ gtag('config', '${gaId}');`}
         ref={dialogRef}
         aria-labelledby="cerez-basligi"
         tabIndex={-1}
-        // Cevap vermek zorunlu: ESC ile kapatmayı engelliyoruz.
-        onCancel={(event) => event.preventDefault()}
-        className="fixed inset-x-3 bottom-3 top-auto z-50 m-0 mx-auto max-h-[calc(100dvh-1.5rem)] w-auto max-w-lg overflow-y-auto rounded-2xl border border-stone-200 bg-white p-6 text-left shadow-xl dark:border-stone-800 dark:bg-stone-950 sm:bottom-6 sm:max-h-[calc(100dvh-3rem)] sm:p-8"
+        className="fixed inset-x-3 bottom-3 top-auto z-50 m-0 mx-auto max-h-[calc(100dvh-1.5rem)] w-auto max-w-lg overflow-y-auto rounded-2xl border border-stone-200 bg-white p-6 text-left shadow-xl focus:outline-none dark:border-stone-800 dark:bg-stone-950 sm:bottom-6 sm:max-h-[calc(100dvh-3rem)] sm:p-8"
       >
         <h2
           id="cerez-basligi"

@@ -102,10 +102,8 @@ export function CookieConsent({ gaId }: { gaId: string }) {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    // showModal(): focus tuzağı, arka planın inert olması ve top-layer
-    // yerleşimi tarayıcıdan geliyor; ayrıca bir şey yazmaya gerek yok.
     if (durum === "yok" && !dialog.open) {
-      dialog.showModal();
+      dialog.show();
       // Varsayılan davranış paragraf içindeki KVKK linkini odaklıyor; ekran
       // okuyucunun önce diyaloğun başlığını duyurması için kendisine alıyoruz.
       dialog.focus();
@@ -159,7 +157,7 @@ gtag('config', '${gaId}');`}
         tabIndex={-1}
         // Cevap vermek zorunlu: ESC ile kapatmayı engelliyoruz.
         onCancel={(event) => event.preventDefault()}
-        className="m-auto max-h-[calc(100%-4rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border border-stone-200 bg-white p-6 text-left shadow-xl backdrop:bg-stone-950/60 dark:border-stone-800 dark:bg-stone-950 sm:p-8"
+        className="fixed inset-x-3 bottom-3 top-auto z-50 m-0 mx-auto max-h-[calc(100dvh-1.5rem)] w-auto max-w-lg overflow-y-auto rounded-2xl border border-stone-200 bg-white p-6 text-left shadow-xl dark:border-stone-800 dark:bg-stone-950 sm:bottom-6 sm:max-h-[calc(100dvh-3rem)] sm:p-8"
       >
         <h2
           id="cerez-basligi"
@@ -168,19 +166,17 @@ gtag('config', '${gaId}');`}
           Çerez tercihiniz
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-          Siteyi nasıl kullandığınızı anlamak için isteğe bağlı Google Analytics
-          çerezlerini kullanmak istiyoruz. Reddederseniz Google Analytics
-          yüklenmez ve site aynı şekilde çalışır. Ayrıntılar için{" "}
+          İzninizle, ziyaretleri ölçen Google Analytics çerezlerini kullanırız.
+          Reddederseniz yüklenmez, site yine çalışır. Ayrıntılar:{" "}
           <Link
             href="/kvkk"
             className="font-medium text-brand underline hover:text-brand-mid"
           >
             KVKK aydınlatma metni
           </Link>
-          .
         </p>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6 flex gap-3">
           {/* İki seçenek de eşit görünürlükte; öne çıkarılmış "kabul" yok. */}
           <button
             type="button"

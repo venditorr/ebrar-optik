@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(business.url),
   title: "Ebrar Optik | Kırıkkale'nin Güvenilir Optik Mağazası",
   description:
-    "Görüşünüze değer katıyoruz. Ebrar Optik, Kırıkkale'de profesyonel göz sağlığı hizmetleri ve geniş çerçeve koleksiyonu ile hizmetinizde.",
+    "Görüşünüze değer katıyoruz. Ebrar Optik, Kırıkkale'de gözlük, lens ve cam değişimi hizmetleri ve geniş çerçeve koleksiyonu ile hizmetinizde.",
   authors: [{ name: "Ebrar Optik" }],
   robots: {
     index: true,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ebrar Optik | Kırıkkale'nin Güvenilir Optik Mağazası",
     description:
-      "Profesyonel göz sağlığı hizmetleri ve geniş çerçeve koleksiyonu",
+      "Gözlük, lens ve cam değişimi hizmetleri ve geniş çerçeve koleksiyonu",
     siteName: business.name,
     locale: "tr_TR",
     type: "website",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ebrar Optik | Kırıkkale'nin Güvenilir Optik Mağazası",
     description:
-      "Profesyonel göz sağlığı hizmetleri ve geniş çerçeve koleksiyonu",
+      "Gözlük, lens ve cam değişimi hizmetleri ve geniş çerçeve koleksiyonu",
     images: ["/og-image.jpg"],
   },
 };

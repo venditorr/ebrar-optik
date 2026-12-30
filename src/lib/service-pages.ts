@@ -575,7 +575,7 @@ export const servicePages: Record<string, ServicePageContent> = {
       {
         heading: "Mağazamıza ulaşmak",
         paragraphs: [
-          `Adresimiz: ${ADRES}. Çalışma saatlerimiz ${SAAT}, pazar günü kapalıyız.`,
+          `Adresimiz: ${ADRES}. Çalışma saatlerimiz ${SAAT}; pazar günü kapalıyız.`,
           `Önceden randevu almanız gerekmiyor; yoğun saatlerde vakit kaybetmemek isterseniz ${business.telephoneDisplay} numaralı telefondan veya WhatsApp üzerinden yazarak haber verebilirsiniz. Yol tarifi için sitemizdeki iletişim bölümündeki haritayı kullanabilirsiniz.`,
           "Gözlüğünüzün ayarı bozulduysa, vidası gevşediyse ya da burunluğu yıprandıysa uğramanız yeterli. Bu tür küçük işler için gözlüğü bizden almış olmanız gerekmiyor.",
         ],
@@ -595,7 +595,7 @@ export const servicePages: Record<string, ServicePageContent> = {
       },
       {
         question: "Çalışma saatleriniz nedir?",
-        answer: `${SAAT} arasındayız. Pazar günü kapalıyız.`,
+        answer: `Çalışma saatlerimiz ${SAAT}. Pazar günü kapalıyız.`,
       },
       {
         question: "Randevu almam gerekir mi?",

@@ -69,7 +69,7 @@ export function AboutSection() {
                 Kurucumuz{" "}
                 <span className="font-bold">Optisyen Sueda Ebrar</span> hanımın
                 sağlık alanındaki uzun çalışma yıllarından gelen birikimiyle
-                Kırıkkale&apos;de göz sağlığı alanında hizmet veriyoruz. Müşteri
+                Kırıkkale&apos;de optik alanında hizmet veriyoruz. Müşteri
                 memnuniyetini ön planda tutarak, her yaşa ve göze hitap eden
                 kaliteli ürünler sunuyoruz.
               </p>
@@ -142,8 +142,8 @@ export function AboutSection() {
                   </h3>
                 </ScrollReveal>
                 <p className="mb-4 text-base leading-relaxed text-stone-700 dark:text-stone-300">
-                  Sertifikalı optik uzmanlığımızla, doğru göz ölçümü ve en uygun
-                  gözlük seçimi için yanınızdayız. Modern teknoloji ve yılların
+                  Sertifikalı optik uzmanlığımızla, reçetenize ve yüzünüze en
+                  uygun gözlük seçimi için yanınızdayız. Modern teknoloji ve yılların
                   verdiği deneyimle hizmet veriyoruz.
                 </p>
                 <StaggerContainer
@@ -157,7 +157,7 @@ export function AboutSection() {
                   </StaggerItem>
                   <StaggerItem distance={15}>
                     <span className="rounded-full bg-brand-soft px-4 py-1.5 text-sm font-medium text-brand dark:bg-brand/30 dark:text-blue-100">
-                      Modern Ölçüm Ekipmanları
+                      Çerçeve ve Cam Ölçüsü
                     </span>
                   </StaggerItem>
                   <StaggerItem distance={15}>

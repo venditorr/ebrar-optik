@@ -50,12 +50,12 @@ async function generateOGImage() {
 
       <!-- Description -->
       <text x="60" y="400" font-family="Arial, sans-serif" font-size="24" fill="#ffffff" opacity="0.85">
-        Profesyonel göz sağlığı hizmetleri ve geniş çerçeve koleksiyonu
+        Gözlük, lens ve cam değişimi hizmetleri ve geniş çerçeve koleksiyonu
       </text>
 
       <!-- Contact info -->
       <text x="60" y="540" font-family="Arial, sans-serif" font-size="20" fill="#ffffff" opacity="0.7">
-        📍 Yahşihan, Kırıkkale  •  📞 0535 891 42 42
+        📍 Hürriyet Caddesi No: 54/A, Kırıkkale Merkez  •  📞 0506 371 00 71
       </text>
     </svg>
   `;

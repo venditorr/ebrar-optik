@@ -44,7 +44,7 @@ export function Footer() {
               />
             </div>
             <p className="mb-4 max-w-md text-sm text-stone-600 dark:text-stone-400">
-              Kırıkkale&apos;de profesyonel göz sağlığı hizmetleri ve geniş
+              Kırıkkale&apos;de gözlük, lens ve cam değişimi hizmetleri ve geniş
               çerçeve koleksiyonu ile hizmetinizdeyiz.
             </p>
             <div className="flex space-x-4">

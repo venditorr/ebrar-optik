@@ -69,7 +69,7 @@ assert(home.includes("!1s0x4081df1d0926f0d1%3A0xc5f66d53e6b9ccbb!"), "Gömülü 
 for (const url of urls) {
   const path = new URL(url).pathname;
   const html = await read(path === "/" ? "index.html" : `${path.slice(1)}.html`);
-  assert(!/19:30|doğru göz ölçümü|göz sağlığı (hizmet|alanında)|ölçüm ekipman/i.test(html), `${path}: eski saat veya muayene çağrıştıran ifade var.`);
+  assert(!/09:00|19:30|doğru göz ölçümü|göz sağlığı (hizmet|alanında)|ölçüm ekipman/i.test(html), `${path}: eski saat veya muayene çağrıştıran ifade var.`);
 }
 assert.match(await read("kvkk.html"), /name="robots" content="noindex, nofollow"/);
 console.log("SEO doğrulandı: on üç canonical, JSON-LD, breadcrumb, rehber bağlantıları, robots ve sitemap.");

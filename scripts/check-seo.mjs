@@ -55,5 +55,21 @@ for (const [service, article] of guideLinks) {
   assert((await read(`${service.slice(1)}.html`)).includes(`href="${article}"`), `${service}: rehber bağlantısı eksik.`);
   assert((await read(`${article.slice(1)}.html`)).includes(`href="${service}"`), `${article}: hizmet bağlantısı eksik.`);
 }
+const home = await read("index.html");
+const store = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .flatMap((match) => JSON.parse(match[1])["@graph"] ?? [])
+  .find((entity) => entity["@type"].includes("Optician"));
+assert.deepEqual(
+  store.openingHoursSpecification.map(({ dayOfWeek, opens, closes }) => [dayOfWeek.length, opens, closes]),
+  [[5, "09:30", "18:30"], [1, "10:00", "18:30"]],
+  "Çalışma saatleri Google İşletme Profili ile aynı olmalı.",
+);
+const placeId = store.hasMap.match(/!1s(0x[0-9a-f]+:0x[0-9a-f]+)/)[1];
+assert(home.includes(`!1s${placeId.replace(":", "%3A")}!`), "Gömülü harita işletme kaydını göstermeli.");
+for (const url of urls) {
+  const path = new URL(url).pathname;
+  const html = await read(path === "/" ? "index.html" : `${path.slice(1)}.html`);
+  assert(!/19:30|göz ölçümü|göz sağlığı hizmet/i.test(html), `${path}: eski saat veya muayene çağrıştıran ifade var.`);
+}
 assert.match(await read("kvkk.html"), /name="robots" content="noindex, nofollow"/);
 console.log("SEO doğrulandı: on üç canonical, JSON-LD, breadcrumb, rehber bağlantıları, robots ve sitemap.");

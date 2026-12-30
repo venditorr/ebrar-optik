@@ -260,10 +260,14 @@ export function ContactSection() {
                   </h3>
                 </div>
                 <div className="space-y-2 text-base text-stone-700 dark:text-stone-300">
-                  <div className="flex justify-between">
-                    <span>Pazartesi - Cumartesi:</span>
-                    <span className="font-medium">09:00 - 19:30</span>
-                  </div>
+                  {business.openingHours.periods.map((period) => (
+                    <div key={period.label} className="flex justify-between">
+                      <span>{period.label}:</span>
+                      <span className="font-medium">
+                        {period.opens} - {period.closes}
+                      </span>
+                    </div>
+                  ))}
                   <div className="flex justify-between">
                     <span>Pazar:</span>
                     <span className="font-medium">Kapalı</span>

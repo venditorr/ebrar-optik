@@ -28,7 +28,7 @@ export function buildLocalBusinessGraph() {
         name: business.name,
         alternateName: `${business.name} ${business.areaServed}`,
         description:
-          "Kırıkkale'de profesyonel göz sağlığı hizmetleri, gözlük ve lens satışı.",
+          "Kırıkkale'de reçeteli gözlük, güneş gözlüğü ve lens satışı, cam değişimi ve gözlük bakımı.",
         url: business.url,
         telephone: business.telephone,
         email: business.email,
@@ -52,14 +52,14 @@ export function buildLocalBusinessGraph() {
           latitude: business.geo.latitude,
           longitude: business.geo.longitude,
         },
-        openingHoursSpecification: [
-          {
+        openingHoursSpecification: business.openingHours.periods.map(
+          ({ days, opens, closes }) => ({
             "@type": "OpeningHoursSpecification",
-            dayOfWeek: [...business.openingHours.days],
-            opens: business.openingHours.opens,
-            closes: business.openingHours.closes,
-          },
-        ],
+            dayOfWeek: [...days],
+            opens,
+            closes,
+          })
+        ),
         parentOrganization: { "@id": `${business.url}/#organization` },
       },
     ],

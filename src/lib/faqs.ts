@@ -19,7 +19,7 @@ export const faqs: FaqItem[] = [
   },
   {
     question: "Çalışma saatleriniz nedir?",
-    answer: `Pazartesi–Cumartesi ${business.openingHours.opens}–${business.openingHours.closes} arasındayız. Pazar günü kapalıyız.`,
+    answer: `${business.openingHours.display} arasındayız. Pazar günü kapalıyız.`,
   },
   {
     question: "Randevu almam gerekir mi?",
